@@ -88,7 +88,7 @@ ${client}
   await writeFile(join(output, 'package.json'), `${JSON.stringify(manifest, null, 2)}\n`)
   await writeFile(join(output, 'cordis.patch.yml'), `- insert:\n    - id: ${JSON.stringify(name)}\n      name: ${JSON.stringify(name)}\n`)
   await cp(join(root, 'assets/locale'), join(output, 'locale'), { recursive: true })
-  for (const file of ['README.md', 'LICENSE', 'LICENSES.client']) {
+  for (const file of ['README.md', 'LICENSE', 'LICENSES.client', 'LICENSES.server']) {
     await copyFile(join(root, file), join(output, file))
   }
 

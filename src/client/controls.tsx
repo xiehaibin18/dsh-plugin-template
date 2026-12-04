@@ -1,30 +1,26 @@
-import { Button as BaseButton } from '@base-ui/react/button'
-import { Input as BaseInput } from '@base-ui/react/input'
-import { Switch as BaseSwitch } from '@base-ui/react/switch'
-import { forwardRef, type ComponentPropsWithoutRef } from 'react'
+import { Button as UiButton } from '@ui-sdk/react/button'
+import { Input as UiInput } from '@ui-sdk/react/input'
+import { Switch as UiSwitch, SwitchThumb } from '@ui-sdk/react/switch'
+import type { ComponentProps } from 'react'
 
-// Local shadcn-style wrappers compose Base UI behavior with scoped styles.
-export const Button = forwardRef<HTMLButtonElement, ComponentPropsWithoutRef<'button'>>(
-  function Button({ type = 'button', ...props }, ref) {
-    return <BaseButton {...props} ref={ref} type={type} className="dsh-example-button" />
-  },
-)
+// Local ui-sdk.dev wrappers compose headless behavior with scoped styles.
+export function Button({ type = 'button', className, ...props }: ComponentProps<typeof UiButton>) {
+  return <UiButton {...props} type={type} className={className ? `dsh-example-button ${className}` : 'dsh-example-button'} />
+}
 
-export const Input = forwardRef<HTMLInputElement, ComponentPropsWithoutRef<'input'>>(
-  function Input(props, ref) {
-    return <BaseInput {...props} ref={ref} className="dsh-example-input" />
-  },
-)
+export function Input({ className, ...props }: ComponentProps<typeof UiInput>) {
+  return <UiInput {...props} className={className ? `dsh-example-input ${className}` : 'dsh-example-input'} />
+}
 
-export function Switch(props: { id: string; checked: boolean; disabled?: boolean; onCheckedChange: (checked: boolean) => void }) {
+export function Switch(props: {
+  id: string
+  checked: boolean
+  disabled?: boolean
+  onCheckedChange: (checked: boolean) => void
+}) {
   return (
-    <BaseSwitch.Root
-      {...props}
-      nativeButton
-      render={<button type="button" />}
-      className="dsh-example-switch"
-    >
-      <BaseSwitch.Thumb className="dsh-example-switch-thumb" />
-    </BaseSwitch.Root>
+    <UiSwitch {...props} className="dsh-example-switch">
+      <SwitchThumb className="dsh-example-switch-thumb" />
+    </UiSwitch>
   )
 }

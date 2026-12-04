@@ -1,15 +1,15 @@
 {
   "name": "dsh-example-settings",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "A minimal settings plugin for DeepSeek Harness.",
   "license": "MIT",
   "packageManager": "bun@1.4.3-canary.20261021.1",
   "engines": {
-    "node": ">=24.9.0",
-    "bun": "1.4.4-canary.1",
-    "dsh": "0.2.2-rc.3"
+    "node": "^24.22.3 || >=26.13.1",
+    "bun": ">=1.4.4-canary.1",
+    "dsh": ">=0.2.3-alpha.3"
   },
   "scripts": {
     "toolchain:check": "bun --no-env-file scripts/check-toolchain.ts",
@@ -18,13 +18,17 @@
     "pack": "bun run build && cd dist && bun pm pack --destination ../artifacts",
     "check": "bun run toolchain:check && bun check --no-script -p tsconfig.json && bun --no-env-file test --isolate && bun run build"
   },
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.23",
+    "@ui-sdk/react": "0.1.0-beta.23",
+    "effect": "4.2.0"
+  },
   "devDependencies": {
-    "@base-ui/react": "1.9.0",
     "@types/bun": "1.4.4",
-    "@types/react": "18.3.31",
-    "@types/react-dom": "18.3.7",
-    "@xiehaibin18/dsh-plugin-dev": "github:xiehaibin18/dsh-plugin-dev#42580c49f7da2cb627b921eb5970055bbf4dab80",
-    "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "@types/react": "19.3.2",
+    "@types/react-dom": "19.3.0",
+    "@xiehaibin18/dsh-plugin-dev": "github:xiehaibin18/dsh-plugin-dev#e80ff270cc6444327fcba9ec0e6d3ec84a1a24a9",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }

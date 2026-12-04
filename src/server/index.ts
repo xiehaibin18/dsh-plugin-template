@@ -1,5 +1,5 @@
 import { PLUGIN_ID, SETTINGS_PATH } from '../shared/settings.js'
-import { createSettingsHandler } from './settings-handler.js'
+import { createSettingsRuntime } from './settings-handler.js'
 
 interface ConnectionScope {
   connection: {
@@ -16,21 +16,24 @@ interface ConnectionScope {
 }
 
 interface HostContext {
+  effect(register: () => () => Promise<void>, label: string): void
   inject(services: string[], register: (scope: ConnectionScope) => void): void
 }
 
 export const name = PLUGIN_ID
 
 export function apply(ctx: HostContext): void {
-  const handleSettings = createSettingsHandler()
+  const runtime = createSettingsRuntime()
+  ctx.effect(() => () => runtime.dispose(), `${PLUGIN_ID}: runtime lifecycle`)
   ctx.inject(['connection'], (scope) => {
     scope.effect(
-      () => scope.connection.fetch.register({
-        path: SETTINGS_PATH,
-        methods: ['GET', 'POST'],
-        requestBody: 'buffered',
-        fetch: handleSettings,
-      }),
+      () =>
+        scope.connection.fetch.register({
+          path: SETTINGS_PATH,
+          methods: ['GET', 'POST'],
+          requestBody: 'buffered',
+          fetch: runtime.fetch,
+        }),
       `${PLUGIN_ID}: settings route`,
     )
   })

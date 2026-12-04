@@ -96,7 +96,7 @@ export function SettingsPanel({ t }: { t: Translate }) {
               maxLength={MAX_NAME_LENGTH}
               required
               disabled={status === 'saving'}
-              onChange={(event) => edit({ ...draft, displayName: event.currentTarget.value })}
+              onValueChange={(displayName) => edit({ ...draft, displayName })}
             />
           </div>
           <div className="dsh-example-row">
