@@ -15,6 +15,7 @@
     "toolchain:check": "bun --no-env-file scripts/check-toolchain.ts",
     "dev": "bun --no-env-file preview/server.ts",
     "build": "bun --no-env-file scripts/build.ts",
+    "aot:explain": "bun --no-env-file scripts/aot-explain.ts",
     "pack": "bun run build && cd dist && bun pm pack --destination ../artifacts",
     "check": "bun run toolchain:check && bun check --no-script -p tsconfig.json && bun --no-env-file test --isolate && bun run build"
   },
@@ -27,7 +28,7 @@
     "@types/bun": "1.4.4",
     "@types/react": "19.3.2",
     "@types/react-dom": "19.3.0",
-    "@xiehaibin18/dsh-plugin-dev": "github:xiehaibin18/dsh-plugin-dev#e80ff270cc6444327fcba9ec0e6d3ec84a1a24a9",
+    "@xiehaibin18/dsh-plugin-dev": "github:xiehaibin18/dsh-plugin-dev#949bc342d9f0eb2fa449186401daf049f4abddfe",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   }

@@ -1,4 +1,9 @@
-import { assertRuntimeImports, HOST_CLIENT_MODULES } from '@xiehaibin18/dsh-plugin-dev/build'
+import {
+  assertAotSafe,
+  assertRuntimeImports,
+  assertServerMetafileAotSafe,
+  HOST_CLIENT_MODULES,
+} from '@xiehaibin18/dsh-plugin-dev/build'
 import { execFileSync } from 'node:child_process'
 import { copyFile, cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -11,6 +16,15 @@ const staging = await mkdtemp(join(root, '.build-'))
 const output = join(staging, 'dist')
 const dist = join(root, 'dist')
 const { name, version, type, description, license, engines } = sourceManifest
+const peerDependencies = 'peerDependencies' in sourceManifest && sourceManifest.peerDependencies && typeof sourceManifest.peerDependencies === 'object'
+  ? (sourceManifest.peerDependencies as Record<string, string>)
+  : undefined
+const declaredSdkPeers = new Set(
+  Object.keys(peerDependencies ?? {}).filter((pkg) => pkg.startsWith('@deepseek-ai/')),
+)
+const sourceDsh = 'dsh' in sourceManifest && sourceManifest.dsh && typeof sourceManifest.dsh === 'object'
+  ? (sourceManifest.dsh as { aot?: unknown })
+  : undefined
 const manifest = {
   name,
   version,
@@ -23,7 +37,9 @@ const manifest = {
     './locale/*.json': './locale/*.json',
   },
   engines: { node: engines.node, dsh: engines.dsh },
+  ...(peerDependencies && Object.keys(peerDependencies).length > 0 ? { peerDependencies } : {}),
   dsh: {
+    ...(sourceDsh?.aot !== undefined ? { aot: sourceDsh.aot } : {}),
     bundle: { patch: './cordis.patch.yml' },
     client: {
       platform: 'web',
@@ -48,7 +64,9 @@ async function bundle(target: 'server' | 'client') {
     `--format=${client ? 'cjs' : 'esm'}`,
     `--outfile=${bundled}`,
     `--metafile=${metafile}`,
-    ...(client ? ['--production', ...HOST_CLIENT_MODULES.map((module) => `--external=${module}`)] : []),
+    ...(client
+      ? ['--production', ...HOST_CLIENT_MODULES.map((module) => `--external=${module}`)]
+      : ['--external=@deepseek-ai/*']),
   ], { cwd: root, stdio: 'inherit' })
 
   const metadata: { inputs: Record<string, unknown>; outputs: Record<string, unknown> } =
@@ -63,10 +81,32 @@ async function bundle(target: 'server' | 'client') {
       throw new Error(`Client must use host React: ${input}`)
     }
   }
+  if (!client) {
+    assertServerMetafileAotSafe(Object.keys(metadata.inputs), { cwd: root })
+  }
 
   const source = await readFile(bundled, 'utf8')
-  assertRuntimeImports(source, target)
+  if (client) {
+    assertRuntimeImports(source, 'client')
+  } else {
+    assertServerRuntimeImports(source)
+    assertAotSafe(source, 'server')
+  }
   return source
+}
+
+function assertServerRuntimeImports(source: string) {
+  for (const dependency of new Bun.Transpiler({ loader: 'js' }).scanImports(source)) {
+    if (dependency.path.startsWith('node:')) continue
+    if (dependency.path.startsWith('@deepseek-ai/')) {
+      const pkgName = dependency.path.split('/').slice(0, 2).join('/')
+      if (!declaredSdkPeers.has(pkgName)) {
+        throw new Error(`Server imports ${dependency.path} without declaring ${pkgName} in package.json peerDependencies`)
+      }
+      continue
+    }
+    throw new Error(`Unexpected server runtime dependency: ${dependency.path}`)
+  }
 }
 
 try {

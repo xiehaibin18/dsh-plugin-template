@@ -13,7 +13,7 @@
         "@types/bun": "1.4.4",
         "@types/react": "19.3.2",
         "@types/react-dom": "19.3.0",
-        "@xiehaibin18/dsh-plugin-dev": "github:xiehaibin18/dsh-plugin-dev#e80ff270cc6444327fcba9ec0e6d3ec84a1a24a9",
+        "@xiehaibin18/dsh-plugin-dev": "github:xiehaibin18/dsh-plugin-dev#949bc342d9f0eb2fa449186401daf049f4abddfe",
         "react": "19.3.1",
         "react-dom": "19.3.1",
       },
@@ -32,7 +32,9 @@
 
     "@ui-sdk/react": ["@ui-sdk/react@0.1.0-beta.23", "", { "peerDependencies": { "@types/react": ">=19.2.10", "@ui-sdk/core": "^0.1.0-beta.23", "react": ">=19", "react-dom": ">=19" }, "optionalPeers": ["@types/react"] }, "sha512-3ahRPFjaN5TgVV/lucbZ8mZ8G/vqmaEVPFS2EGAY0u5SsvvhW9BMTr5Mx5iiRcOvF5e/qd1WNmnj7wQs2o1ekQ=="],
 
-    "@xiehaibin18/dsh-plugin-dev": ["@xiehaibin18/dsh-plugin-dev@github:xiehaibin18/dsh-plugin-dev#e80ff27", { "peerDependencies": { "react": "^19.0.0" } }, "xiehaibin18-dsh-plugin-dev-e80ff27", "sha512-zhYok6FjaV04+jnEM7ojzidGA1PZtfWoYru8J8pcpjhmLSoMMROUek3bElTdw06SrtU/24ktBnQRUy3JntQbuA=="],
+    "@xiehaibin18/dsh-plugin-dev": ["@xiehaibin18/dsh-plugin-dev@github:xiehaibin18/dsh-plugin-dev#949bc34", { "dependencies": { "acorn": "^8.19.2" }, "peerDependencies": { "react": "^19.0.0" } }, "xiehaibin18-dsh-plugin-dev-949bc34", "sha512-cuE1c34yWZNiD7zkr74DMuFTZNkI4JvlQ8rncSOqF7njz+PALvIyIDRrSyy/StPZxXbis2mSQ+ZLIIBCGkd6AQ=="],
+
+    "acorn": ["acorn@8.19.2", "", { "bin": { "acorn": "bin/acorn" } }, "sha512-UlXz1bm+5jr58+6wbIbp2doUeFW8j+aQzLQjdP5o3jymYJ4GzQcYgqEKrMXG+4GSaQ3UB6pF6TmtxQwLmLq6gA=="],
 
     "bun-types": ["bun-types@1.4.4", "", { "dependencies": { "@types/node": "*", "undici-types": "*" } }, "sha512-yjrJh5oGX7mMPKGd19YXyIjmEuj4G4zNC30bs7PM9Az7NQ3ndF3j6hbeRdvJTRQEhJ/FYQwW0a2moweEi2hMxQ=="],
 

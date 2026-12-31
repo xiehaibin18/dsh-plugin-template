@@ -33,9 +33,18 @@ PREVIEW_PORT=0 bun run dev
 
 ```sh
 bun run check
+bun run aot:explain
 bun run pack
 dsh plugin --profile YOUR_PROFILE add ./artifacts/dsh-example-settings-0.2.0.tgz --offline --ignore-scripts
 ```
+
+### Bun AOT 兼容性与慢路径检测
+
+BeepSeek Harness（BSH）支持将已安装的 Host 插件连同共享 SDK 一并编译进 Profile Tight-AOT 二进制（`--compile --aot --compile-in-place --aot-allow-code-from-disk`）。
+
+- `bun run build` 会自动拦截破坏 AOT 的模式（误把 `node_modules/@deepseek-ai/*` 打包进服务端产物、使用 `createRequire(DSH_HOME)` 动态加载 SDK、引用原生 `.node` addon 或在 ESM 入口中写 CJS `module.exports`）。
+- `bun run aot:explain`（支持传入 `text`、`json`、`guards`、`allocations` 等参数）会调用 `bun build --compile --aot --explain=<format>` 检查会被编译到慢路径的代码（例如未收敛类型的 `JSON.parse` 结果、`any` 参数或多态属性访问）。
+- 完整开发与调试约定（包括 JIT ↔ AOT 切换流和 `dsh.aot: false` 豁免）见本仓库 [AGENTS.md](AGENTS.md)。
 
 将 `YOUR_PROFILE` 换成用于验收的 profile，然后在该 profile 的 DSH Web 设置中打开「示例设置」。改名、切换状态并保存，再次打开设置页即可核对当前值。安装包包含 Node ESM 宿主入口和由 DSH 模块加载器运行的浏览器脚本。浏览器脚本使用宿主共享的 React 19 和 React DOM。
 
